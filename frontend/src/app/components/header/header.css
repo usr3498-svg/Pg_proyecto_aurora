@@ -38,12 +38,12 @@
     font-size: 22px;
     font-weight: 800;
     letter-spacing: -0.02em;
-    color: #ddd;
+    color: #ddddddc8;
     white-space: nowrap;
 }
 
 .studio-title .accent {
-    color: #e8352a;
+    color: #8d7638;
 }
 
 /* ── Language selector ───────────────────────────────── */
@@ -52,7 +52,7 @@
     align-items: center;
     gap: 5px;
     padding: 4px 10px;
-    border: 1.5px solid #e0e0e0;
+    border: 1.5px solid #c9a84c;
     border-radius: 6px;
     cursor: pointer;
     transition: border-color 0.2s;
@@ -61,7 +61,7 @@
 }
 
 .lang-selector:hover {
-    border-color: #1a2e6e;
+    border-color: #c9a84c;
 }
 
 .lang-label {
@@ -123,7 +123,7 @@
 
 .lang-option.active {
     background: #eef1fb;
-    color: #1a2e6e;
+    color: #646e1a;
 }
 
 /* ── Flags ───────────────────────────────────────────── */
@@ -185,11 +185,11 @@
 
 .nav-link:hover {
     color: #f0f2fa;
-    background: #1a2e6e;
+    background: #5e4a19;
 }
 
 .nav-link.active {
-    color: #1a2e6e;
+    color: #9499a7;
 }
 
 

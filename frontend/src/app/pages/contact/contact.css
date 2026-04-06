@@ -9,10 +9,10 @@
 :host {
   --bg: #0a0a0f;
   --surface: #12121a;
-  --border: rgba(255, 255, 255, 0.07);
+  --border: #d9c17d;
   --text: #e8e6f0;
   --muted: #6b6880;
-  --accent: #a78bfa;
+  --accent: #c9a84c ;
   --discord: #5865f2;
   --phone: #34d399;
   --telegram: #38bdf8;
@@ -104,12 +104,13 @@
 .contact-title em {
   font-style: italic;
   color: var(--accent);
+  text-shadow: 0 0 24px rgba(104, 167, 97, 0.4);
 }
 
 .contact-intro {
   font-size: 1.05rem;
   line-height: 1.75;
-  color: var(--muted);
+  color: var(--text);
   max-width: 520px;
   margin: 0;
   font-weight: 300;
@@ -219,7 +220,7 @@
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--card-color);
 }
 
 .card-value {
@@ -230,21 +231,21 @@
 
 .card-hint {
   font-size: 0.75rem;
-  color: var(--muted);
+  color: var(--accent);
   font-weight: 300;
 }
 
 /* ── Arrow ── */
 .card-arrow {
   font-size: 1.1rem;
-  color: var(--muted);
+  color: var(--accent);
   transition: transform 0.3s, color 0.3s;
   flex-shrink: 0;
 }
 
 .contact-card:hover .card-arrow {
   transform: translateX(4px);
-  color: var(--card-color);
+  color: var(--accent);
 }
 
 /* ── Footer note ── */
@@ -252,7 +253,7 @@
   margin-top: 2.5rem;
   text-align: center;
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--text);
   font-weight: 300;
   animation: fadeUp 0.7s 0.5s ease both;
 }

@@ -1,0 +1,59 @@
+<div class="updates-page">
+  <div class="map-texture"></div>
+  <div class="vignette"></div>
+
+  <div class="updates-wrapper">
+
+    <div class="updates-header">
+      <div class="header-ornament">
+        <span class="ornament-line"></span>
+        <span class="ornament-icon">✦</span>
+        <span class="ornament-line"></span>
+      </div>
+      <p class="updates-label">CRÓNICAS DEL REINO</p>
+      <h1 class="updates-title">Actualizaciones</h1>
+      <p class="updates-subtitle">
+        Registros de cada avance forjado en las tierras del proyecto. Conoce lo que se ha construido,
+        mejorado y conquistado desde los inicios.
+      </p>
+      <div class="header-ornament bottom">
+        <span class="ornament-line"></span>
+        <span class="ornament-icon">❖</span>
+        <span class="ornament-line"></span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <article class="update-entry" *ngFor="let item of updates; let i = index" [class.reverse]="i % 2 !== 0">
+        <div class="entry-image-wrap">
+          <div class="entry-image">
+            <img [src]="item.image" [alt]="item.title" />
+            <div class="image-frame"></div>
+          </div>
+          <span class="entry-version">{{ item.version }}</span>
+        </div>
+
+        <div class="entry-connector">
+          <div class="connector-dot"></div>
+          <div class="connector-line"></div>
+        </div>
+
+        <div class="entry-content">
+          <time class="entry-date">{{ item.date }}</time>
+          <h2 class="entry-title">{{ item.title }}</h2>
+          <p class="entry-description">{{ item.description }}</p>
+          <ul class="entry-tags">
+            <li *ngFor="let tag of item.tags" class="tag">{{ tag }}</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="timeline-end">
+      <span class="ornament-line"></span>
+      <span class="end-seal">⚔</span>
+      <p class="end-text">El Imperio sigue creciendo — más crónicas por venir</p>
+    </div>
+
+  </div>
+</div>

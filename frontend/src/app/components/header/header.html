@@ -25,7 +25,7 @@
   <nav class="desktop-nav">
     <a routerLink="/home" routerLinkActive="active" class="nav-link">Inicio</a>
     <a routerLink="/sobre" routerLinkActive="active" class="nav-link">Sobre el proyecto</a>
-    <a routerLink="/actualizaciones" routerLinkActive="active" class="nav-link">
+    <a routerLink="/update" routerLinkActive="active" class="nav-link">
       Actualizaciones
     </a>
     <a routerLink="/contact" routerLinkActive="active" class="nav-link">Contacto</a>
@@ -43,6 +43,6 @@
 <!-- Mobile dropdown menu -->
 <div class="mobile-menu" [class.open]="menuOpen">
   <a routerLink="/sobre" routerLinkActive="active" class="nav-link" (click)="menuOpen=false">Sobre el proyecto</a>
-  <a routerLink="/actualizaciones" routerLinkActive="active" class="nav-link" (click)="menuOpen=false">Actualizaciones</a>
-  <a routerLink="/contacto" routerLinkActive="active" class="nav-link" (click)="menuOpen=false">Contacto</a>
+  <a routerLink="/update" routerLinkActive="active" class="nav-link" (click)="menuOpen=false">Actualizaciones</a>
+  <a routerLink="/contact" routerLinkActive="active" class="nav-link" (click)="menuOpen=false">Contacto</a>
 </div>
