@@ -1,36 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
+<main class="scene">
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="home.css">
-  <title>home</title>
-</head>
+  <div class="stars"></div>
+  <div class="aurora-glow"></div>
+  <div class="planet"></div>
+  <div class="horizon"></div>
 
-<body>
-  <main>
-    <div>
-      <div>
-        <p>Imagen logo del proyecto aurora</p>
-      </div>
+  <div class="content">
 
-      <div>
-        <p>Video del proyecto</p>
-      </div>
-
-      <div>
-        <h2>RESUMEN DEL PROYECTO</h2>
-        <p>
-          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Placeat labore pariatur aliquam mollitia
-          laborum voluptas facilis aliquid cupiditate excepturi? Rem vitae magni ullam dolor alias saepe
-          doloremque corporis, voluptatum minima quo, veniam accusantium repellat laudantium aperiam, illo
-          dicta distinctio laborum id!
-        </p>
-      </div>
+    <div class="title-block">
+      <h1 class="title-main">PROYECTO <span class="aurora">AURORA</span></h1>
+      <p class="title-sub">Iniciando protocolo de acceso</p>
+      <div class="scan-line"></div>
     </div>
 
-  </main>
-</body>
+    <nav class="menu">
+      <button class="menu-btn"
+        [class.highlight]="activeSection === 'descripcion'"
+        (click)="setSection('descripcion')">Descripción</button>
+      <button class="menu-btn"
+        [class.highlight]="activeSection === 'trailer'"
+        (click)="setSection('trailer')">Ver Trailer</button>
+      <button class="menu-btn"
+        [class.highlight]="activeSection === 'lanzamiento'"
+        (click)="setSection('lanzamiento')">Información de lanzamiento</button>
+    </nav>
 
-</html>
+    <div class="description-block" *ngIf="activeSection === 'descripcion'">
+      <p class="description-text">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Placeat labore pariatur
+        aliquam mollitia voluptas facilis aliquid cupiditate excepturi vitae magni ullam
+        dolor alias saepe doloremque corporis voluptatum minima quo veniam.
+      </p>
+    </div>
+
+    <div class="trailer-block" *ngIf="activeSection === 'trailer'">
+      <iframe
+        class="trailer-frame"
+        src="https://www.youtube.com/embed/x91MPoITQ3I"
+        title="Trailer Proyecto Aurora"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="launch-block" *ngIf="activeSection === 'lanzamiento'">
+      <div class="launch-header">
+        <span class="launch-label">// INFORMACIÓN DE LANZAMIENTO</span>
+      </div>
+      <p class="description-text">
+        Adipisci atque repudiandae dolorum illo nulla tempore reiciendis quisquam
+        laudantium voluptatem perspiciatis praesentium quod veritatis neque blanditiis
+        consequatur numquam cumque nobis ut accusamus earum modi iusto maiores deserunt.
+      </p>
+    </div>
+
+  </div>
+
+</main>

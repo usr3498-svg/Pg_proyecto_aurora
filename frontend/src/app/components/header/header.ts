@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component,  HostListener} from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
@@ -17,6 +17,8 @@ interface Lang {
 })
 export class HeaderComponent {
 
+  hidden = false;
+  lastScroll = 0;
   menuOpen = true;
   langOpen = false;
 
@@ -36,4 +38,12 @@ export class HeaderComponent {
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
   }
+
+  @HostListener('window:scroll')
+  onScroll(): void {
+    const current = window.scrollY;
+    this.hidden = current > this.lastScroll && current > 60;
+    this.lastScroll = current;
+  }
+
 }
