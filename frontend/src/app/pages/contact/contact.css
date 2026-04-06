@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+:host {
+  display: block;
+}
+
+/* ── Variables ── */
+/* contact.css */
+:host {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --border: rgba(255, 255, 255, 0.07);
+  --text: #e8e6f0;
+  --muted: #6b6880;
+  --accent: #a78bfa;
+  --discord: #5865f2;
+  --phone: #34d399;
+  --telegram: #38bdf8;
+  --email: #f472b6;
+}
+
+/* ── Page ── */
+.contact-page {
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+}
+
+/* ── Background grid ── */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+
+/* ── Glows ── */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.glow-1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(167, 139, 250, 0.08);
+  top: -100px;
+  right: -100px;
+}
+.glow-2 {
+  width: 400px;
+  height: 400px;
+  background: rgba(56, 189, 248, 0.06);
+  bottom: -80px;
+  left: -80px;
+}
+
+/* ── Wrapper ── */
+.contact-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  width: 100%;
+}
+
+/* ── Header ── */
+.contact-header {
+  margin-bottom: 3.5rem;
+  animation: fadeUp 0.7s ease both;
+  color: white;
+}
+
+.label-tag {
+  font-family: 'DM Sans', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 1.2rem;
+}
+
+.contact-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+  margin: 0 0 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.contact-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.contact-intro {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0;
+  font-weight: 300;
+}
+
+/* ── Grid ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ── Cards ── */
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  animation: fadeUp 0.7s ease both;
+}
+
+.contact-card:nth-child(1) { animation-delay: 0.1s; }
+.contact-card:nth-child(2) { animation-delay: 0.2s; }
+.contact-card:nth-child(3) { animation-delay: 0.3s; }
+.contact-card:nth-child(4) { animation-delay: 0.4s; }
+
+.contact-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: inherit;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,0.15);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.contact-card:hover::before {
+  opacity: 1;
+}
+
+/* Per-card accent colors */
+.contact-card:nth-child(1) { --card-color: var(--email); }
+.contact-card:nth-child(1)::before { background: radial-gradient(circle at 0% 50%, rgba(244,114,182,0.08), transparent 60%); }
+.contact-card:nth-child(1):hover { border-color: rgba(244,114,182,0.3); box-shadow: 0 20px 40px rgba(244,114,182,0.08); }
+
+.contact-card:nth-child(2) { --card-color: var(--discord); }
+.contact-card:nth-child(2)::before { background: radial-gradient(circle at 0% 50%, rgba(88,101,242,0.1), transparent 60%); }
+.contact-card:nth-child(2):hover { border-color: rgba(88,101,242,0.35); box-shadow: 0 20px 40px rgba(88,101,242,0.1); }
+
+.contact-card:nth-child(3) { --card-color: var(--phone); }
+.contact-card:nth-child(3)::before { background: radial-gradient(circle at 0% 50%, rgba(52,211,153,0.08), transparent 60%); }
+.contact-card:nth-child(3):hover { border-color: rgba(52,211,153,0.3); box-shadow: 0 20px 40px rgba(52,211,153,0.08); }
+
+.contact-card:nth-child(4) { --card-color: var(--telegram); }
+.contact-card:nth-child(4)::before { background: radial-gradient(circle at 0% 50%, rgba(56,189,248,0.08), transparent 60%); }
+.contact-card:nth-child(4):hover { border-color: rgba(56,189,248,0.3); box-shadow: 0 20px 40px rgba(56,189,248,0.08); }
+
+/* ── Card icon ── */
+.card-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--card-color);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.card-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact-card:hover .card-icon {
+  background: rgba(255,255,255,0.08);
+  transform: scale(1.1) rotate(-5deg);
+}
+
+/* ── Card content ── */
+.card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.card-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* ── Arrow ── */
+.card-arrow {
+  font-size: 1.1rem;
+  color: var(--muted);
+  transition: transform 0.3s, color 0.3s;
+  flex-shrink: 0;
+}
+
+.contact-card:hover .card-arrow {
+  transform: translateX(4px);
+  color: var(--card-color);
+}
+
+/* ── Footer note ── */
+.contact-footer-note {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 300;
+  animation: fadeUp 0.7s 0.5s ease both;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@media (max-width: 600px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-title {
+    font-size: 3rem;
+  }
+}
