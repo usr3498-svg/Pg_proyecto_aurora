@@ -1,6 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
 
-/* ── Scene ───────────────────────────────────────────── */
+:host {
+  display: block;
+  --title: #fff;
+  --text: rgba(255, 255, 255, 0.35);
+  --background-button: rgba(114, 126, 138, 0.3);
+  --border: rgba(100, 160, 255, 0.12);
+  --border_block: #c9a84c;
+  --border_hover_left: green;
+  --title-button: rgba(100, 180, 255, 0.5);
+  --teal: #c9a84c;
+}
+
 .scene {
   background: #080c14;
   min-height: calc(100vh - 64px - 80px);
@@ -13,72 +24,93 @@
   font-family: 'Share Tech Mono', monospace;
 }
 
-/* ── Stars background ────────────────────────────────── */
 .stars {
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
-    radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
-    radial-gradient(1px 1px at 40% 10%, rgba(255,255,255,0.7) 0%, transparent 100%),
-    radial-gradient(1px 1px at 55% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
-    radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.8) 0%, transparent 100%),
-    radial-gradient(1px 1px at 85% 50%, rgba(255,255,255,0.5) 0%, transparent 100%),
-    radial-gradient(1px 1px at 15% 70%, rgba(255,255,255,0.6) 0%, transparent 100%),
-    radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.7) 0%, transparent 100%),
-    radial-gradient(1px 1px at 60% 90%, rgba(255,255,255,0.5) 0%, transparent 100%),
-    radial-gradient(1px 1px at 35% 85%, rgba(255,255,255,0.8) 0%, transparent 100%),
-    radial-gradient(2px 2px at 50% 30%, rgba(100,180,255,0.6) 0%, transparent 100%),
-    radial-gradient(2px 2px at 80% 15%, rgba(180,140,255,0.5) 0%, transparent 100%),
-    radial-gradient(1px 1px at 5% 50%, rgba(255,255,255,0.6) 0%, transparent 100%),
-    radial-gradient(1px 1px at 95% 35%, rgba(255,255,255,0.5) 0%, transparent 100%),
-    radial-gradient(1px 1px at 45% 55%, rgba(255,255,255,0.4) 0%, transparent 100%);
+    radial-gradient(1px 1px at 10% 15%, rgba(255, 255, 255, 0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 40%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 10%, rgba(255, 255, 255, 0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 60%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 25%, rgba(255, 255, 255, 0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 50%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 70%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 80%, rgba(255, 255, 255, 0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 90%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 85%, rgba(255, 255, 255, 0.8) 0%, transparent 100%),
+    radial-gradient(2px 2px at 50% 30%, rgba(100, 180, 255, 0.6) 0%, transparent 100%),
+    radial-gradient(2px 2px at 80% 15%, rgba(180, 140, 255, 0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5% 50%, rgba(255, 255, 255, 0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 95% 35%, rgba(255, 255, 255, 0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 55%, rgba(255, 255, 255, 0.4) 0%, transparent 100%);
 }
 
 /* ── Aurora glow ─────────────────────────────────────── */
 .aurora-glow {
   position: absolute;
-  top: 0; left: 0; right: 0;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 200px;
   background: linear-gradient(180deg,
-    rgba(0,200,150,0.07) 0%,
-    rgba(0,100,200,0.05) 50%,
-    transparent 100%);
+      rgba(0, 200, 150, 0.07) 0%,
+      rgba(0, 100, 200, 0.05) 50%,
+      transparent 100%);
   animation: auroraShift 8s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes auroraShift {
-  0%, 100% { opacity: 0.6; transform: scaleX(1); }
-  50% { opacity: 1; transform: scaleX(1.05); }
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleX(1.05);
+  }
 }
 
 /* ── Planet ──────────────────────────────────────────── */
 .planet {
   position: absolute;
-  top: 40px; right: 10%;
-  width: 70px; height: 70px;
+  top: 40px;
+  right: 10%;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #ffd060, #c87020, #5a2000);
-  box-shadow: 0 0 25px rgba(255,160,50,0.3);
+  box-shadow: 0 0 25px rgba(255, 160, 50, 0.3);
   animation: planetPulse 6s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes planetPulse {
-  0%, 100% { box-shadow: 0 0 25px rgba(255,160,50,0.3); }
-  50% { box-shadow: 0 0 40px rgba(255,160,50,0.5); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 25px rgba(255, 160, 50, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(255, 160, 50, 0.5);
+  }
 }
 
 /* ── Horizon ─────────────────────────────────────────── */
 .horizon {
   position: absolute;
-  bottom: 0; left: 0; right: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
   height: 140px;
   background: linear-gradient(0deg,
-    rgba(20,10,5,1) 0%,
-    rgba(30,15,5,0.8) 40%,
-    transparent 100%);
+      rgba(20, 10, 5, 1) 0%,
+      rgba(30, 15, 5, 0.8) 40%,
+      transparent 100%);
   pointer-events: none;
 }
 
@@ -96,13 +128,15 @@
 }
 
 /* ── Title ───────────────────────────────────────────── */
-.title-block { text-align: center; }
+.title-block {
+  text-align: center;
+}
 
 .title-main {
   font-family: 'Orbitron', sans-serif;
   font-size: 42px;
   font-weight: 900;
-  color: #fff;
+  color: var(--title);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   line-height: 1;
@@ -110,13 +144,13 @@
 
 .title-main .aurora {
   color: #c9a84c;
-  text-shadow: 0 0 24px rgba(0,229,170,0.4);
+  text-shadow: 0 0 24px rgba(0, 229, 170, 0.4);
 }
 
 .title-sub {
   font-family: 'Share Tech Mono', monospace;
   font-size: 11px;
-  color: rgba(255,255,255,0.35);
+  color: var(--text);
   letter-spacing: 0.3em;
   text-transform: uppercase;
   margin-top: 8px;
@@ -131,8 +165,17 @@
 }
 
 @keyframes scanPulse {
-  0%, 100% { opacity: 0.4; width: 120px; }
-  50% { opacity: 1; width: 260px; }
+
+  0%,
+  100% {
+    opacity: 0.4;
+    width: 120px;
+  }
+
+  50% {
+    opacity: 1;
+    width: 260px;
+  }
 }
 
 /* ── Menu ────────────────────────────────────────────── */
@@ -141,7 +184,7 @@
   flex-direction: column;
   gap: 8px;
   width: 340px;
-  background: rgba(5,15,30,0.75);
+  background: rgba(5, 15, 30, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 1.5rem;
   border-radius: 4px;
@@ -151,7 +194,9 @@
 .menu::before {
   content: '';
   position: absolute;
-  top: -1px; left: 20px; right: 20px;
+  top: -1px;
+  left: 20px;
+  right: 20px;
   height: 1px;
   background: linear-gradient(90deg, transparent, #c9a84c, transparent);
 }
@@ -159,7 +204,9 @@
 .menu::after {
   content: '';
   position: absolute;
-  bottom: -1px; left: 20px; right: 20px;
+  bottom: -1px;
+  left: 20px;
+  right: 20px;
   height: 1px;
   background: linear-gradient(90deg, transparent, #c9a84c, transparent);
 }
@@ -170,9 +217,9 @@
   font-size: 13px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgba(200,220,255,0.8);
-  background: rgba(114, 126, 138, 0.3);
-  border: 1px solid rgba(214, 252, 0, 0.2);
+  color: rgba(200, 220, 255, 0.8);
+  background: var(--background-button);
+  border: 2px solid rgba(209, 6, 255, 0.2);
   padding: 13px 20px;
   border-radius: 3px;
   cursor: pointer;
@@ -187,35 +234,42 @@
 .menu-btn::before {
   content: '';
   position: absolute;
-  left: 0; top: 0; bottom: 0;
+  left: 0;
+  top: 0;
+  bottom: 0;
   width: 2px;
-  background: #00e5aa;
+  background: var(--border_hover_left);
   opacity: 0;
   transition: opacity 0.2s;
 }
 
 .menu-btn:hover {
-  color: #fff;
+  color: var(--title);
   background: #836417;
-  border-color: #c9a84c;
+  border-color: var(--border_block);
   letter-spacing: 0.22em;
 }
 
-.menu-btn:hover::before { opacity: 1; }
-.menu-btn:active { transform: scale(0.98); }
+.menu-btn:hover::before {
+  opacity: 1;
+}
+
+.menu-btn:active {
+  transform: scale(0.98);
+}
 
 .menu-btn.highlight {
-  color: #eae9cd;
-  border-color: #c9a84c;
+  color: var(--title);
+  border-color: var(--border_block);
 }
 
 /* ── Description ─────────────────────────────────────── */
 .description-block {
   width: 100%;
   max-width: 600px;
-  background: rgba(5,15,30,0.6);
-  border: 1px solid rgba(0,229,170,0.1);
-  border-left: 2px solid #c9a84c;
+  background: var(--background-button);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--border_block);
   padding: 1.25rem 1.5rem;
   border-radius: 0 4px 4px 0;
 }
@@ -223,7 +277,7 @@
 .description-text {
   font-family: 'Share Tech Mono', monospace;
   font-size: 12px;
-  color: rgba(180,210,255,0.7);
+  color: var(--title-button);
   line-height: 1.9;
   letter-spacing: 0.03em;
 }
@@ -232,7 +286,7 @@
 .trailer-block {
   width: 100%;
   max-width: 640px;
-  border: 1px solid #c9a84c;
+  border: 1px solid var(--border_block);
   border-radius: 4px;
   overflow: hidden;
   position: relative;
@@ -241,9 +295,11 @@
 .trailer-block::before {
   content: '';
   position: absolute;
-  top: -1px; left: 20px; right: 20px;
+  top: -1px;
+  left: 20px;
+  right: 20px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+  background: linear-gradient(90deg, transparent, var(--border_block), transparent);
   z-index: 1;
 }
 
@@ -258,29 +314,51 @@
 .launch-block {
   width: 100%;
   max-width: 600px;
-  background: rgba(5,15,30,0.6);
-  border: 1px solid rgba(0,229,170,0.1);
-  border-left: 2px solid #c9a84c;
+  background: var(--background-button);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--border_block);
   padding: 1.25rem 1.5rem;
   border-radius: 0 4px 4px 0;
 }
 
-.launch-header { margin-bottom: 0.75rem; }
+.launch-header {
+  margin-bottom: 0.75rem;
+}
 
 .launch-label {
   font-family: 'Share Tech Mono', monospace;
   font-size: 10px;
-  color: rgba(100,180,255,0.5);
+  color: var(--title-button);
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 /* ── Responsive ──────────────────────────────────────── */
 @media (max-width: 768px) {
-  .title-main { font-size: 26px; }
-  .menu { width: 90vw; }
-  .planet { width: 45px; height: 45px; top: 20px; right: 5%; }
-  .description-block { max-width: 90vw; }
-  .trailer-block { max-width: 90vw; }
-  .launch-block { max-width: 90vw; }
+  .title-main {
+    font-size: 26px;
+  }
+
+  .menu {
+    width: 90vw;
+  }
+
+  .planet {
+    width: 45px;
+    height: 45px;
+    top: 20px;
+    right: 5%;
+  }
+
+  .description-block {
+    max-width: 90vw;
+  }
+
+  .trailer-block {
+    max-width: 90vw;
+  }
+
+  .launch-block {
+    max-width: 90vw;
+  }
 }
