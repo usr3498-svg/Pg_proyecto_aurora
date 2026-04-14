@@ -3,9 +3,9 @@
 :host {
   display: block;
   --bg: #0e0b07;
-  --parchment: #1a1510;
-  --parchment-light: #221d16;
-  --gold: #c9a84c;
+  --parchment: #1414ad1f;
+  --parchment-light: #ffffff;
+  --gold: #5d5daa;
   --text: #b2b1c6e9;
   --border: rgba(201, 168, 76, 0.18);
   --red-accent: #8b2e2e;
@@ -314,7 +314,7 @@
   letter-spacing: 0.1em;
   padding: 0.2rem 0.6rem;
   border: 1px solid var(--border);
-  color: var(--gold);
+  color: #5d5daa;
   border-radius: 2px;
   text-transform: uppercase;
   background: var(--parchment);

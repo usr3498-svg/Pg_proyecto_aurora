@@ -43,7 +43,7 @@
 }
 
 .studio-title .accent {
-    color: #8d7638;
+    color: #5d5daa;
 }
 
 /* ── Language selector ───────────────────────────────── */
@@ -52,7 +52,7 @@
     align-items: center;
     gap: 5px;
     padding: 4px 10px;
-    border: 1.5px solid #c9a84c;
+    border: 1.5px solid #5d5daa;
     border-radius: 6px;
     cursor: pointer;
     transition: border-color 0.2s;
@@ -61,7 +61,7 @@
 }
 
 .lang-selector:hover {
-    border-color: #c9a84c;
+    border-color: #5d5daa;
 }
 
 .lang-label {
@@ -185,7 +185,7 @@
 
 .nav-link:hover {
     color: #f0f2fa;
-    background: #5e4a19;
+    background: #5d5daa;
 }
 
 .nav-link.active {

@@ -7,9 +7,9 @@
   --border: rgba(100, 160, 255, 0.12);
   --text: #c8d8f0;
   --text-muted: #fff;
-  --accent: #c9a84c;
+  --accent: #5d5daa;
   --purple: #8b5cf6;
-  --teal: #c9a84c;
+  --teal: #5d5daa;
 }
 
 .about-page {
@@ -152,7 +152,7 @@
   font-family: 'Orbitron', sans-serif;
   font-size: clamp(1.5rem, 4vw, 2.2rem);
   font-weight: 700;
-  color: #c9a84c;
+  color: #5d5daa;
   margin: 0 0 1.5rem;
   letter-spacing: 0.05em;
 }
@@ -224,7 +224,7 @@
 
 .planet-stats { display: flex; gap: 2rem; }
 .stat { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
-.stat-num { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 700; color: #aaad80; line-height: 1; }
+.stat-num { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 700; color: #5d5daa; line-height: 1; }
 .stat-label { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; }
 
 .features-intro {
@@ -268,7 +268,7 @@
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: #816e3a;
+  color: #5d5daa;
   margin: 0 0 0.8rem;
 }
 
