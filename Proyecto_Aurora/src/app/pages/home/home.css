@@ -245,7 +245,8 @@
 
 .menu-btn:hover {
   color: var(--title);
-  background: #836417;
+  background: rgba(200, 220, 255, 0.8);
+  color: #000;
   border-color: var(--border_block);
   letter-spacing: 0.22em;
 }
